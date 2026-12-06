@@ -1,0 +1,191 @@
+{
+  "world": "nuedc_2025_h",
+  "coordinate_frame": "ENU",
+  "takeoff_cell": "A9B1",
+  "takeoff_enu_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "takeoff_diameter_m": 0.42,
+  "grid": {
+    "columns": 9,
+    "rows": 7,
+    "cell_size_m": 0.5,
+    "a1b1_center_enu_m": [
+      -4.0,
+      0.0,
+      0.0
+    ],
+    "bounds_enu_m": {
+      "x": [
+        -4.25,
+        0.25
+      ],
+      "y": [
+        -0.25,
+        3.25
+      ]
+    }
+  },
+  "mat": {
+    "center_enu_m": [
+      -2.0,
+      1.5,
+      0.0
+    ],
+    "size_m": [
+      5.0,
+      4.0,
+      0.004
+    ],
+    "bounds_enu_m": {
+      "x": [
+        -4.5,
+        0.5
+      ],
+      "y": [
+        -0.5,
+        3.5
+      ]
+    },
+    "texture": "models/nuedc_2025_h_map/materials/textures/map_2025_h.png",
+    "texture_size_px": [
+      2000,
+      1600
+    ]
+  },
+  "nfz_cells": [
+    "A3B3",
+    "A4B3",
+    "A5B3"
+  ],
+  "nfz_bounds_enu_m": {
+    "x": [
+      -3.25,
+      -1.75
+    ],
+    "y": [
+      0.75,
+      1.25
+    ]
+  },
+  "nfz_rgb": [
+    180,
+    180,
+    180
+  ],
+  "animals": [
+    {
+      "species": "elephant",
+      "variant": 1,
+      "cell": "A3B7",
+      "center_enu_m": [
+        -3.00125,
+        2.95125,
+        0.0
+      ],
+      "length_m": 0.3
+    },
+    {
+      "species": "elephant",
+      "variant": 2,
+      "cell": "A5B7",
+      "center_enu_m": [
+        -2.03875,
+        2.95125,
+        0.0
+      ],
+      "length_m": 0.3
+    },
+    {
+      "species": "tiger",
+      "variant": 1,
+      "cell": "A1B3",
+      "center_enu_m": [
+        -4.00875,
+        0.96625,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "tiger",
+      "variant": 2,
+      "cell": "A7B3",
+      "center_enu_m": [
+        -1.07375,
+        0.90625,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "wolf",
+      "variant": 1,
+      "cell": "A8B2",
+      "center_enu_m": [
+        -0.39875,
+        0.55125,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "wolf",
+      "variant": 2,
+      "cell": "A8B2",
+      "center_enu_m": [
+        -0.58625,
+        0.48375,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "monkey",
+      "variant": 1,
+      "cell": "A3B5",
+      "center_enu_m": [
+        -3.03125,
+        2.07125,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "monkey",
+      "variant": 2,
+      "cell": "A3B5",
+      "center_enu_m": [
+        -2.94125,
+        1.88875,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "peacock",
+      "variant": 1,
+      "cell": "A1B2",
+      "center_enu_m": [
+        -3.96125,
+        0.55125,
+        0.0
+      ],
+      "length_m": 0.15
+    },
+    {
+      "species": "peacock",
+      "variant": 2,
+      "cell": "A9B4",
+      "center_enu_m": [
+        0.02875,
+        1.62875,
+        0.0
+      ],
+      "length_m": 0.15
+    }
+  ],
+  "artwork_source": "2025 NUEDC Problem H, Figure 1"
+}

@@ -1,0 +1,5528 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf xmlns:gz="http://gazebosim.org/schema" version="1.12">
+  <model name="uav_5inch_k230">
+    <self_collide>false</self_collide>
+    <link name="base_link">
+      <enable_wind>true</enable_wind>
+      <!-- Composite about the base CoG, including 240 g LiPo, 65 g K230/GC2093,
+           152 g frame, 72 g fixed motor parts, 140 g guards, 88 g skids and
+           101 g other electronics, wiring and hardware. Unweighed parts use estimates. -->
+      <inertial>
+        <pose>-0.001315850816 0.0006503496503 0.008044289044 0 0 0</pose>
+        <mass>0.858</mass>
+        <inertia>
+          <ixx>0.0045378272</ixx>
+          <ixy>7.9575524e-07</ixy>
+          <ixz>4.6809998e-05</ixz>
+          <iyy>0.0049375168</iyy>
+          <iyz>-1.1452867e-06</iyz>
+          <izz>0.0064462771</izz>
+        </inertia>
+      </inertial>
+      <collision name="body">
+        <pose>0 0 0.015 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.126 0.081 0.033</size>
+          </box>
+        </geometry>
+      </collision>
+      <!-- UV-mapped render meshes use the SDF PBR materials. -->
+      <visual name="lower_carbon_deck">
+        <pose>0 0 -0.003 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/carbon_deck.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+              <roughness_map>model://uav_5inch_k230/materials/textures/carbon_3k_roughness.png</roughness_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="upper_carbon_deck">
+        <pose>0 0 0.03225 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/carbon_top_deck.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+              <roughness_map>model://uav_5inch_k230/materials/textures/carbon_3k_roughness.png</roughness_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- MicoAir H743v2 AIO with a 30.5 mm square mounting pattern. -->
+      <visual name="aio_mount_0">
+        <pose>0.01803122292 0 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/aio_grommet.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_1">
+        <pose>0 -0.01803122292 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/aio_grommet.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_2">
+        <pose>-0.01803122292 0 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/aio_grommet.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_3">
+        <pose>0 0.01803122292 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/aio_grommet.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="controller_board">
+        <pose>0 0 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/pcb_h743.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pcb_h743_top.png</albedo_map>
+              <roughness>0.62</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- 4S 2200 mAh 35C LiPo, with two Velcro straps around the upper deck. -->
+      <collision name="battery_collision">
+        <pose>-0.002 0 0.0455 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.105 0.034 0.031</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="battery_4s">
+        <pose>-0.002 0 0.0486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/battery_wrap.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/battery_4s_label.png</albedo_map>
+              <roughness>0.57</roughness>
+              <metalness>0.04</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_strap_0_side_0">
+        <pose>-0.032 -0.0181 0.0471 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.012 0.0018 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04092 0.04817 1</ambient>
+          <diffuse>0.03310 0.04092 0.04817 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/woven_strap_normal.png</normal_map>
+              <roughness>0.82</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_strap_0_side_1">
+        <pose>-0.032 0.0181 0.0471 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.012 0.0018 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04092 0.04817 1</ambient>
+          <diffuse>0.03310 0.04092 0.04817 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/woven_strap_normal.png</normal_map>
+              <roughness>0.82</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_strap_0_top">
+        <pose>-0.032 0 0.0649 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.012 0.038 0.0018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04092 0.04817 1</ambient>
+          <diffuse>0.03310 0.04092 0.04817 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/woven_strap_normal.png</normal_map>
+              <roughness>0.82</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_buckle_0">
+        <pose>-0.032 0.009 0.0664 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/strap_buckle.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.43922 0.43529 0.47843 1</ambient>
+          <diffuse>0.43922 0.43529 0.47843 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.28</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_strap_1_side_0">
+        <pose>0.028 -0.0181 0.0471 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.012 0.0018 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04092 0.04817 1</ambient>
+          <diffuse>0.03310 0.04092 0.04817 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/woven_strap_normal.png</normal_map>
+              <roughness>0.82</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_strap_1_side_1">
+        <pose>0.028 0.0181 0.0471 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.012 0.0018 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04092 0.04817 1</ambient>
+          <diffuse>0.03310 0.04092 0.04817 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/woven_strap_normal.png</normal_map>
+              <roughness>0.82</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_strap_1_top">
+        <pose>0.028 0 0.0649 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.012 0.038 0.0018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04092 0.04817 1</ambient>
+          <diffuse>0.03310 0.04092 0.04817 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/woven_strap_normal.png</normal_map>
+              <roughness>0.82</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="battery_buckle_1">
+        <pose>0.028 0.009 0.0664 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/strap_buckle.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.43922 0.43529 0.47843 1</ambient>
+          <diffuse>0.43922 0.43529 0.47843 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.28</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="xt60_connector">
+        <pose>-0.069 0 0.0371 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/xt60_shell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.41254 0.18116 0.03560 1</ambient>
+          <diffuse>0.41254 0.18116 0.03560 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.47</roughness>
+              <metalness>0.11</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="input_capacitor_470uf">
+        <pose>-0.034 -0.022 0.009 0 -1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/capacitor_can.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/capacitor_sleeve.png</albedo_map>
+              <roughness>0.55</roughness>
+              <metalness>0.03</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="input_capacitor_end">
+        <pose>-0.0422 -0.022 0.009 0 -1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/capacitor_end.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="ubec_5v_3a">
+        <pose>-0.037 0.0205 0.01 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/ubec_shield.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/ubec_shield.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.43</roughness>
+              <metalness>0.38</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_433mhz_pcb">
+        <pose>-0.076 0.009 0.03415 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.026 0.016 0.00135</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.097 0.076 1</ambient>
+          <diffuse>0.025 0.097 0.076 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_rf_shield">
+        <pose>-0.076 0.009 0.036 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/rf_shield.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/e22_shield.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.42</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_antenna_connector">
+        <pose>-0.0903 0.009 0.0355 0 1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/antenna_sma.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.70588 0.58431 0.36471 1</ambient>
+          <diffuse>0.70588 0.58431 0.36471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.34</roughness>
+              <metalness>0.76</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_stub_antenna">
+        <pose>-0.1088 0.009 0.0417 0 -1.2 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/antenna_stub.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_standoff_0">
+        <pose>0.074 0.025 0.015 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/deck_hex_standoff.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_bolt_0">
+        <pose>0.074 0.025 0.03365 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_standoff_1">
+        <pose>0.074 -0.025 0.015 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/deck_hex_standoff.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_bolt_1">
+        <pose>0.074 -0.025 0.03365 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_standoff_2">
+        <pose>-0.074 -0.025 0.015 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/deck_hex_standoff.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_bolt_2">
+        <pose>-0.074 -0.025 0.03365 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_standoff_3">
+        <pose>-0.074 0.025 0.015 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/deck_hex_standoff.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_bolt_3">
+        <pose>-0.074 0.025 0.03365 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- The splayed carbon legs and gussets bolt beneath the outer ends of the arms.
+           At the contact plane (z = -0.153 m), the K230 and flow frusta extend
+           69.2 and 50.1 mm along body X from their apertures. The feet start at |X| = 88 mm. -->
+      <visual name="landing_leg_arm_mount_0">
+        <pose>0.0844 -0.0844 -0.0075 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_mount.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_leg_0">
+        <pose>0.0912 -0.0912 -0.0755 0 -0.1374960325 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_carbon_rod.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="rubber_foot_0">
+        <pose>0.098 -0.098 -0.149 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_tpu_foot.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="foot_collision_0">
+        <pose>0.098 -0.098 -0.149 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.010</radius>
+            <length>0.008</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="landing_leg_arm_mount_1">
+        <pose>-0.0844 0.0844 -0.0075 0 0 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_mount.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_leg_1">
+        <pose>-0.0912 0.0912 -0.0755 0 -0.1374960325 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_carbon_rod.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="rubber_foot_1">
+        <pose>-0.098 0.098 -0.149 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_tpu_foot.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="foot_collision_1">
+        <pose>-0.098 0.098 -0.149 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.010</radius>
+            <length>0.008</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="landing_leg_arm_mount_2">
+        <pose>0.0844 0.0844 -0.0075 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_mount.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_leg_2">
+        <pose>0.0912 0.0912 -0.0755 0 -0.1374960325 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_carbon_rod.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="rubber_foot_2">
+        <pose>0.098 0.098 -0.149 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_tpu_foot.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="foot_collision_2">
+        <pose>0.098 0.098 -0.149 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.010</radius>
+            <length>0.008</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="landing_leg_arm_mount_3">
+        <pose>-0.0844 -0.0844 -0.0075 0 0 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_mount.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_leg_3">
+        <pose>-0.0912 -0.0912 -0.0755 0 -0.1374960325 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_carbon_rod.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="rubber_foot_3">
+        <pose>-0.098 -0.098 -0.149 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_tpu_foot.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="foot_collision_3">
+        <pose>-0.098 -0.098 -0.149 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.010</radius>
+            <length>0.008</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <!-- Lushan Pi K230 on four damping standoffs, with the GC2093 aperture below the assembly. -->
+      <visual name="k230_damper_0">
+        <pose>0.0655 -0.018 -0.00825 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00263</radius>
+            <length>0.01005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_damper_1">
+        <pose>0.0655 0.018 -0.00825 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00263</radius>
+            <length>0.01005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_damper_2">
+        <pose>0.0065 -0.018 -0.00825 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00263</radius>
+            <length>0.01005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_damper_3">
+        <pose>0.0065 0.018 -0.00825 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00263</radius>
+            <length>0.01005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_pcb">
+        <pose>0.036 0 -0.014 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/pcb_k230.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pcb_k230_top.png</albedo_map>
+              <roughness>0.64</roughness>
+              <metalness>0.06</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_usb_connector">
+        <pose>0.0137 0.0205 -0.0165 4.71238898 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/usb_shell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_camera_housing">
+        <pose>0.005 0 -0.03255 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/camera_base.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_lens_ring">
+        <pose>0.005 0 -0.03723 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m12_lens_barrel.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.037 0.041 0.046 1</ambient>
+          <diffuse>0.037 0.041 0.046 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.46</roughness>
+              <metalness>0.62</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_lens">
+        <pose>0.005 0 -0.0421 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/k230_optical_glass.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01521 0.04231 0.05613 1</ambient>
+          <diffuse>0.01521 0.04231 0.05613 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.08</roughness>
+              <metalness>0.2</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_mount">
+        <pose>-0.0166 -0.031 -0.017 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf02p_mount.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="flow_window">
+        <pose>-0.022 -0.031 -0.02225 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/flow_optical_glass.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01521 0.04231 0.05613 1</ambient>
+          <diffuse>0.01521 0.04231 0.05613 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.08</roughness>
+              <metalness>0.2</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="tof_window">
+        <pose>-0.011 -0.031 -0.01927 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf02p_ir_windows.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.044 0.014 0.082 1</ambient>
+          <diffuse>0.044 0.014 0.082 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.19</roughness>
+              <metalness>0.32</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- Laser axis in base_link: x = -0.020 m, y = 0. The offset clears the K230 board. -->
+      <visual name="laser_pointer_case">
+        <pose>-0.02 0 -0.02 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/laser_brass_case.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.70588 0.58431 0.36471 1</ambient>
+          <diffuse>0.70588 0.58431 0.36471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.34</roughness>
+              <metalness>0.76</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="laser_aperture">
+        <pose>-0.020 0 -0.038 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0022</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.75686 0.10980 0.08627 1</ambient>
+          <diffuse>0.75686 0.10980 0.08627 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <emissive>1 0.01 0 1</emissive>
+          <pbr>
+            <metal>
+              <roughness>0.19</roughness>
+              <metalness>0.09</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_led_mount">
+        <pose>-0.057 0 -0.009 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_led_housing.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.03310 0.04374 0.05286 1</ambient>
+          <diffuse>0.03310 0.04374 0.05286 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_indicator_led">
+        <pose>-0.062 0 -0.01375 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_led_diffuser.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.84314 0.61176 0.22745 1</ambient>
+          <diffuse>0.84314 0.61176 0.22745 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <emissive>0.9 0.3 0.025 1</emissive>
+          <pbr>
+            <metal>
+              <roughness>0.27</roughness>
+              <metalness>0.03</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="front_camera_cheek_left">
+        <pose>0.075 0.0209 0.014 1.570796327 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/carbon_camera_plate.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+              <roughness_map>model://uav_5inch_k230/materials/textures/carbon_3k_roughness.png</roughness_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="front_camera_cheek_right">
+        <pose>0.075 -0.0209 0.014 1.570796327 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/carbon_camera_plate.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/carbon_3k_albedo.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/carbon_3k_normal.png</normal_map>
+              <roughness>0.38</roughness>
+              <metalness>0.18</metalness>
+              <roughness_map>model://uav_5inch_k230/materials/textures/carbon_3k_roughness.png</roughness_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_usb_receptacle_tongue">
+        <pose>0.0137 0.0206 -0.0165 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0068 0.0061 0.00062</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_tf_slot">
+        <pose>0.00815 0.012 -0.01247 3.141592654 0 -1.570796327</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/tf_slot.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="flow_recessed_bezel">
+        <pose>-0.022 -0.031 -0.02211 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/flow_lens_bezel.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="laser_focus_lock_ring">
+        <pose>-0.02 0 -0.036 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/laser_focus_ring.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.037 0.041 0.046 1</ambient>
+          <diffuse>0.037 0.041 0.046 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.46</roughness>
+              <metalness>0.62</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="xt60_mating_insert">
+        <pose>-0.0768 0 0.0371 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/xt60_insert.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.18039 0.21569 0.25098 1</ambient>
+          <diffuse>0.18039 0.21569 0.25098 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.28</roughness>
+              <metalness>0.78</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="xt60_recessed_contacts">
+        <pose>-0.07875 0 0.0371 0 -1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/xt60_contacts.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.72157 0.39608 0.16471 1</ambient>
+          <diffuse>0.72157 0.39608 0.16471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.32</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="xt60_red_silicone_leads">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/xt60_red_wire.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.36625 0.02956 0.02416 1</ambient>
+          <diffuse>0.36625 0.02956 0.02416 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.57</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="xt60_black_silicone_leads">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/xt60_black_wire.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01850 0.02519 0.03190 1</ambient>
+          <diffuse>0.01850 0.02519 0.03190 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.58</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="balance_harness">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/balance_wires.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.43966 0.38643 0.25016 1</ambient>
+          <diffuse>0.43966 0.38643 0.25016 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.59</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="balance_jst_xh">
+        <pose>-0.037 0.0202 0.0369 0 0 3.141592654</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/balance_plug.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.43966 0.38643 0.25016 1</ambient>
+          <diffuse>0.43966 0.38643 0.25016 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.59</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_orientation_trim_0">
+        <pose>0.0883883476 -0.0883883476 0.0205 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_orientation_trim.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.52100 0.13287 0.03820 1</ambient>
+          <diffuse>0.52100 0.13287 0.03820 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.03</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_reinforcing_ribs_0">
+        <pose>0.0883883476 -0.0883883476 0.0205 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_rim_ribs.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_windings_0">
+        <pose>0.0883883476 -0.0883883476 0.00975 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_windings.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.72157 0.39608 0.16471 1</ambient>
+          <diffuse>0.72157 0.39608 0.16471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.32</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_wires_0">
+        <pose>0.0539168921 -0.0539168921 -0.003 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_wiring.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01850 0.02519 0.03190 1</ambient>
+          <diffuse>0.01850 0.02519 0.03190 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.58</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_gusset_0">
+        <pose>0.0844 -0.0844 -0.0235 0 -0.1374960325 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_gusset.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_lower_collar_0">
+        <pose>0.09800 -0.09800 -0.1375 0 -0.1374960325 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_collar.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_orientation_trim_1">
+        <pose>-0.0883883476 0.0883883476 0.0205 0 0 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_orientation_trim.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.05448 0.20508 0.21586 1</ambient>
+          <diffuse>0.05448 0.20508 0.21586 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.03</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_reinforcing_ribs_1">
+        <pose>-0.0883883476 0.0883883476 0.0205 0 0 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_rim_ribs.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_windings_1">
+        <pose>-0.0883883476 0.0883883476 0.00975 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_windings.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.72157 0.39608 0.16471 1</ambient>
+          <diffuse>0.72157 0.39608 0.16471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.32</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_wires_1">
+        <pose>-0.0539168921 0.0539168921 -0.003 0 0 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_wiring.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01850 0.02519 0.03190 1</ambient>
+          <diffuse>0.01850 0.02519 0.03190 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.58</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_gusset_1">
+        <pose>-0.0844 0.0844 -0.0235 0 -0.1374960325 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_gusset.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_lower_collar_1">
+        <pose>-0.09800 0.09800 -0.1375 0 -0.1374960325 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_collar.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_orientation_trim_2">
+        <pose>0.0883883476 0.0883883476 0.0205 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_orientation_trim.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.52100 0.13287 0.03820 1</ambient>
+          <diffuse>0.52100 0.13287 0.03820 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.03</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_reinforcing_ribs_2">
+        <pose>0.0883883476 0.0883883476 0.0205 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_rim_ribs.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_windings_2">
+        <pose>0.0883883476 0.0883883476 0.00975 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_windings.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.72157 0.39608 0.16471 1</ambient>
+          <diffuse>0.72157 0.39608 0.16471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.32</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_wires_2">
+        <pose>0.0539168921 0.0539168921 -0.003 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_wiring.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01850 0.02519 0.03190 1</ambient>
+          <diffuse>0.01850 0.02519 0.03190 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.58</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_gusset_2">
+        <pose>0.0844 0.0844 -0.0235 0 -0.1374960325 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_gusset.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_lower_collar_2">
+        <pose>0.09800 0.09800 -0.1375 0 -0.1374960325 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_collar.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_orientation_trim_3">
+        <pose>-0.0883883476 -0.0883883476 0.0205 0 0 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_orientation_trim.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.05448 0.20508 0.21586 1</ambient>
+          <diffuse>0.05448 0.20508 0.21586 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.03</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="guard_reinforcing_ribs_3">
+        <pose>-0.0883883476 -0.0883883476 0.0205 0 0 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/guard_rim_ribs.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_windings_3">
+        <pose>-0.0883883476 -0.0883883476 0.00975 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_windings.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.72157 0.39608 0.16471 1</ambient>
+          <diffuse>0.72157 0.39608 0.16471 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.32</roughness>
+              <metalness>0.85</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_wires_3">
+        <pose>-0.0539168921 -0.0539168921 -0.003 0 0 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_wiring.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.01850 0.02519 0.03190 1</ambient>
+          <diffuse>0.01850 0.02519 0.03190 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.58</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_gusset_3">
+        <pose>-0.0844 -0.0844 -0.0235 0 -0.1374960325 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_gusset.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="landing_lower_collar_3">
+        <pose>-0.09800 -0.09800 -0.1375 0 -0.1374960325 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/landing_leg_collar.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_standoff_4">
+        <pose>0 0.025 0.015 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/deck_hex_standoff.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_bolt_4">
+        <pose>0 0.025 0.03365 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_standoff_5">
+        <pose>0 -0.025 0.015 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/deck_hex_standoff.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="deck_bolt_5">
+        <pose>0 -0.025 0.03365 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="capacitor_anode_lead">
+        <pose>-0.025 -0.0206 0.009 0 1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00038</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="capacitor_cathode_lead">
+        <pose>-0.025 -0.0234 0.009 0 1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00038</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="ubec_end_sleeve">
+        <pose>-0.051 0.0205 0.01 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.002 0.0131 0.00735</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.052 0.055 0.060 1</ambient>
+          <diffuse>0.052 0.055 0.060 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.68</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="fs_ia6b_receiver">
+        <pose>-0.059 0 0.016 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/fs_ia6b_case.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/fs_ia6b_label.png</albedo_map>
+              <roughness>0.65</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="fs_ia6b_port_frame">
+        <pose>-0.03525 0 0.016 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0018 0.0248 0.0089</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="fs_ia6b_pin_bank">
+        <pose>-0.0342 0 0.016 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/fs_ia6b_pin_bank.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="fs_ia6b_antenna_coax">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/fs_ia6b_antennas.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="ubec_k230_red">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/ubec_k230_red.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="ubec_k230_black">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/ubec_k230_black.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_0_0">
+        <pose>-0.0842 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_0_2">
+        <pose>-0.0842 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_1_0">
+        <pose>-0.08293 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_1_2">
+        <pose>-0.08293 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_2_0">
+        <pose>-0.08166 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_2_2">
+        <pose>-0.08166 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_3_0">
+        <pose>-0.08039 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_3_2">
+        <pose>-0.08039 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_4_0">
+        <pose>-0.07912 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_4_2">
+        <pose>-0.07912 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_5_0">
+        <pose>-0.07785 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_5_2">
+        <pose>-0.07785 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_6_0">
+        <pose>-0.07658 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_6_2">
+        <pose>-0.07658 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_7_0">
+        <pose>-0.07531 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_7_2">
+        <pose>-0.07531 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_8_0">
+        <pose>-0.07404 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_8_2">
+        <pose>-0.07404 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_9_0">
+        <pose>-0.07277 0.00145 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_castellation_9_2">
+        <pose>-0.07277 0.01655 0.03486 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00062 0.00085 0.00012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="e22_ipex_pigtail">
+        <pose>-0.0881 0.009 0.0354 0 1.570796327 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0007</radius>
+            <length>0.0036</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.02122 0.02624 0.03071 1</ambient>
+          <diffuse>0.02122 0.02624 0.03071 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.78</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_stm32h743">
+        <pose>0 0 0.0117 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/h743_package.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/stm32h743_package.png</albedo_map>
+              <roughness>0.58</roughness>
+              <metalness>0.06</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_esc_banks">
+        <pose>0 0 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/aio_mosfets.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_motor_and_battery_pads">
+        <pose>0 0 0.01 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/aio_solder_pads.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_bolt_0">
+        <pose>0.01803122292 0 0.01178 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.56 0.56 0.6</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_bolt_1">
+        <pose>0 -0.01803122292 0.01178 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.56 0.56 0.6</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_bolt_2">
+        <pose>-0.01803122292 0 0.01178 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.56 0.56 0.6</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_mount_bolt_3">
+        <pose>0 0.01803122292 0.01178 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.56 0.56 0.6</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_usb_c">
+        <pose>-0.01453104435 0.007601397898 0.01245 0 -1.570796327 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/usb_shell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_usb_c_tongue">
+        <pose>-0.01456639969 0.007636753237 0.01245 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.007 0.0059 0.00068</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_microsd">
+        <pose>0.004808326112 0.006363961031 0.01165 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/tf_slot.obj</uri>
+            <scale>0.83 0.67 0.8</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_uart_sockets">
+        <pose>0.01499066376 -0.006363961031 0.0122 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0035 0.00765 0.0028</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="aio_peripheral_socket">
+        <pose>0.01400071427 0.008202438662 0.0122 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00915 0.0038 0.0028</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- The plugs seat into the AIO sockets and enclose the loom ends. -->
+      <visual name="aio_mtf_harness_plug">
+        <pose>0.0128 -0.00855 0.0122 0 0 -0.7853981634</pose>
+        <geometry>
+          <box>
+            <size>0.0039 0.0028 0.0024</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.84 0.80 0.73 1</ambient>
+          <diffuse>0.84 0.80 0.73 1</diffuse>
+        </material>
+      </visual>
+      <visual name="aio_k230_uart2_harness_plug">
+        <pose>0.0149 0.0103 0.0122 0 0 -0.7853981634</pose>
+        <geometry>
+          <box>
+            <size>0.0052 0.0028 0.0024</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.84 0.80 0.73 1</ambient>
+          <diffuse>0.84 0.80 0.73 1</diffuse>
+        </material>
+      </visual>
+      <visual name="aio_boot_switch">
+        <pose>-0.003111269837 0.009050966799 0.0117 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00255 0.0024 0.0018</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_heatsink">
+        <pose>0.041 0 -0.01574 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/k230_heatsink.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.029 0.035 0.044 1</ambient>
+          <diffuse>0.029 0.035 0.044 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.4</roughness>
+              <metalness>0.62</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_chip_packages_and_gpio_header">
+        <pose>0.036 0 -0.014 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/k230_black_components.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_40_gpio_pins_and_gold_eyes">
+        <pose>0.036 0 -0.014 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/k230_gold_contacts.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_gh125_and_fpc_sockets">
+        <pose>0.036 0 -0.014 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/k230_gh_and_csi.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_mount_screw_0">
+        <pose>0.0655 -0.018 -0.01504 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.5 0.5 0.45</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_mount_screw_1">
+        <pose>0.0655 0.018 -0.01504 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.5 0.5 0.45</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_mount_screw_2">
+        <pose>0.0065 -0.018 -0.01504 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.5 0.5 0.45</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_mount_screw_3">
+        <pose>0.0065 0.018 -0.01504 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.5 0.5 0.45</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_usb_host">
+        <pose>0.0525 0.01865 -0.01785 4.71238898 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/usb_a_shell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_usb_host_tongue">
+        <pose>0.0525 0.01865 -0.01725 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0115 0.0124 0.00105</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_wifi_module">
+        <pose>0.059 -0.0044 -0.01593 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0091 0.0091 0.0003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_antenna_feed">
+        <pose>0.0681 -0.0073 -0.01507 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00073</radius>
+            <length>0.00052</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.69 0.44 0.15 1</ambient>
+          <diffuse>0.69 0.44 0.15 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.34</roughness>
+              <metalness>0.72</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_aux_earphone_barrel">
+        <pose>0.0638 0.02205 -0.01775 4.71238898 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0024</radius>
+            <length>0.0019</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_aux_earphone_socket">
+        <pose>0.0638 0.02304 -0.01775 4.71238898 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00176</radius>
+            <length>0.00015</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.009 0.010 0.012 1</ambient>
+          <diffuse>0.009 0.010 0.012 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.35</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_boot_switch_rim">
+        <pose>0.0052 -0.0084 -0.01595 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00285 0.0022 0.00035</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_boot_switch_cap">
+        <pose>0.0052 -0.0084 -0.01618 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00082</radius>
+            <length>0.0003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_rst_switch_rim">
+        <pose>0.0052 0.0094 -0.01595 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00285 0.0022 0.00035</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_rst_switch_cap">
+        <pose>0.0052 0.0094 -0.01618 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00082</radius>
+            <length>0.0003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_user_switch_rim">
+        <pose>0.0052 -0.0047 -0.01595 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00285 0.0022 0.00035</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.37 0.39 0.40 1</ambient>
+          <diffuse>0.37 0.39 0.40 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.42</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_user_switch_cap">
+        <pose>0.0052 -0.0047 -0.01618 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.00082</radius>
+            <length>0.0003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_rgb_led">
+        <pose>0.0035 -0.01225 -0.01508 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0015 0.00104 0.00052</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.49 0.37 1</ambient>
+          <diffuse>0.35 0.49 0.37 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <emissive>0.015 0.045 0.024 1</emissive>
+          <pbr>
+            <metal>
+              <roughness>0.35</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_tf_card">
+        <pose>0.00325 0.012 -0.01243 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00842 0.0108 0.00075</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.026 0.031 0.039 1</ambient>
+          <diffuse>0.026 0.031 0.039 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.6</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="k230_tf_card_print">
+        <pose>0.0003 0.012 -0.01203 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00112 0.006 0.0001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.66 0.65 0.61 1</ambient>
+          <diffuse>0.66 0.65 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.54</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_pcb">
+        <pose>0.005 0 -0.0303 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/pcb_gc2093.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pcb_gc2093_top.png</albedo_map>
+              <roughness>0.62</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_pla_camera_bracket">
+        <pose>0.005 0 -0.0303 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/gc2093_bracket.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_fpc_receptacle">
+        <pose>0.005 0.0103 -0.02897 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0125 0.0026 0.00142</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_fpc_latch">
+        <pose>0.005 0.0114 -0.02894 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0128 0.00055 0.00106</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_white_csi2_ribbon">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/gc2093_csi2_ribbon.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/gc2093_csi2_fpc.png</albedo_map>
+              <roughness>0.56</roughness>
+              <metalness>0.11</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_camera_screw_0">
+        <pose>-0.005 -0.0095 -0.03117 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.4 0.4 0.36</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_camera_screw_1">
+        <pose>-0.005 0.0095 -0.03117 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.4 0.4 0.36</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_camera_screw_2">
+        <pose>0.015 -0.0095 -0.03117 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.4 0.4 0.36</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="gc2093_camera_screw_3">
+        <pose>0.015 0.0095 -0.03117 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.4 0.4 0.36</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_exposed_pcb">
+        <pose>-0.0166 -0.031 -0.017 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/pcb_mtf02p.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pcb_mtf02p_top.png</albedo_map>
+              <roughness>0.6</roughness>
+              <metalness>0.04</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_tof_package">
+        <pose>-0.011 -0.031 -0.01856 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf02p_tof_package.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.037 0.041 0.046 1</ambient>
+          <diffuse>0.037 0.041 0.046 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.46</roughness>
+              <metalness>0.62</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_gh125_4p">
+        <pose>-0.01625 -0.03705 -0.01875 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.0065 0.00355 0.0023</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_controller">
+        <pose>-0.0156 -0.0269 -0.01796 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.00355 0.00355 0.00075</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_screw_0">
+        <pose>-0.0252 -0.0251 -0.01774 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.33 0.33 0.28</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf02p_screw_1">
+        <pose>-0.008 -0.0251 -0.01774 3.141592654 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/socket_bolt.obj</uri>
+            <scale>0.33 0.33 0.28</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf_lead_red">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf_lead_red.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf_lead_black">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf_lead_black.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf_lead_white">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf_lead_white.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.66 0.65 0.61 1</ambient>
+          <diffuse>0.66 0.65 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.54</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="mtf_lead_yellow">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/mtf_lead_yellow.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="uart2_lead_red">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/uart2_lead_red.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.31 0.032 0.026 1</ambient>
+          <diffuse>0.31 0.032 0.026 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.39</roughness>
+              <metalness>0.47</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="uart2_lead_black">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/uart2_lead_black.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="uart2_lead_white">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/uart2_lead_white.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.66 0.65 0.61 1</ambient>
+          <diffuse>0.66 0.65 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.54</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="uart2_lead_yellow">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/uart2_lead_yellow.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.77 0.72 0.61 1</ambient>
+          <diffuse>0.77 0.72 0.61 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.61</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="laser_pla_collar">
+        <pose>-0.02 0 -0.0082 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0067</radius>
+            <length>0.0044</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <light type="spot" name="laser_ground_spot">
+        <pose>-0.020 0 -0.039 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <visualize>false</visualize>
+        <diffuse>1 0 0 1</diffuse>
+        <specular>0 0 0 1</specular>
+        <intensity>35</intensity>
+        <direction>0 0 -1</direction>
+        <attenuation>
+          <range>3</range>
+          <constant>1</constant>
+          <linear>0.05</linear>
+          <quadratic>0.25</quadratic>
+        </attenuation>
+        <spot>
+          <inner_angle>0.005</inner_angle>
+          <outer_angle>0.0083</outer_angle>
+          <falloff>1</falloff>
+        </spot>
+      </light>
+      <sensor name="imu_sensor" type="imu">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <!-- Noise modeled after IIM42653 -->
+            <!-- 0.05 deg/s converted to rad/s -->
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.002</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.002</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.002</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <!-- Noise modeled after IIM42653 -->
+            <!-- X & Y axis: 0.65 mg-rms converted to m/ss -->
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.035</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.035</stddev>
+              </noise>
+            </y>
+            <!-- Z axis: 0.70 mg-rms converted to m/ss-->
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.035</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <magnetometer>
+          <!-- 3mgauss RMS = 3e-7 tesla, noise modeled after IIS2MDC -->
+          <!-- Noise is in the units of the field: tesla with use_units_gauss=false (PX4 gz_bridge server.config),
+               gauss with the gz-sim default -->
+          <x>
+            <noise type="gaussian">
+              <stddev>3e-7</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <stddev>3e-7</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <stddev>3e-7</stddev>
+            </noise>
+          </z>
+        </magnetometer>
+      </sensor>
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <frame_id>base_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <air_pressure>
+          <!-- Noise modeled after BMP390 -->
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+      <sensor name="k230_camera" type="wideanglecamera">
+        <pose>0.005 0 -0.043 0 1.57079633 0</pose>
+        <always_on>true</always_on>
+        <update_rate>20</update_rate>
+        <topic>/nuedc/k230/image</topic>
+        <visualize>false</visualize>
+        <camera>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <visibility_mask>1073741823</visibility_mask>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.01</near>
+            <far>8</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.012</stddev>
+          </noise>
+          <distortion>
+            <k1>-0.04</k1>
+            <k2>0.01</k2>
+            <center>0.5 0.5</center>
+          </distortion>
+          <!-- Ogre2 renders the custom radial mapping with the 80 degree framing.
+               The mapping fits the Brown model with the published intrinsics
+               within 0.4 px at 640 x 480. The projection is for rectified pixels. -->
+          <lens>
+            <type>custom</type>
+            <scale_to_hfov>true</scale_to_hfov>
+            <custom_function>
+              <c2>1.05232</c2>
+              <fun>tan</fun>
+            </custom_function>
+            <env_texture_size>512</env_texture_size>
+            <intrinsics>
+              <fx>390.4213</fx>
+              <fy>390.4213</fy>
+              <cx>320</cx>
+              <cy>240</cy>
+            </intrinsics>
+            <projection>
+              <p_fx>381.3611</p_fx>
+              <p_fy>381.3611</p_fy>
+              <p_cx>320</p_cx>
+              <p_cy>240</p_cy>
+            </projection>
+          </lens>
+        </camera>
+      </sensor>
+      <collision name="carbon_arm_collision_0">
+        <pose>0.0539168921 -0.0539168921 -0.003 0 0 -0.7853981634</pose>
+        <geometry>
+          <box>
+            <size>0.102 0.018 0.004</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_stator_0">
+        <pose>0.0883883476 -0.0883883476 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_stator_base.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.18039 0.21569 0.25098 1</ambient>
+          <diffuse>0.18039 0.21569 0.25098 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.28</roughness>
+              <metalness>0.78</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <!-- Keep the original guard collision mesh independent of the ribbed visual. -->
+      <collision name="prop_guard_collision_0">
+        <pose>0.0883883476 -0.0883883476 0.0205 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard_collision.obj</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="prop_guard_0">
+        <pose>0.0883883476 -0.0883883476 0.0205 0 0 -0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_0_bolt_0">
+        <pose>0.0953883476 -0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_0_bolt_1">
+        <pose>0.0953883476 -0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_0_bolt_2">
+        <pose>0.0813883476 -0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_0_bolt_3">
+        <pose>0.0813883476 -0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="carbon_arm_collision_1">
+        <pose>-0.0539168921 0.0539168921 -0.003 0 0 2.35619449</pose>
+        <geometry>
+          <box>
+            <size>0.102 0.018 0.004</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_stator_1">
+        <pose>-0.0883883476 0.0883883476 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_stator_base.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.18039 0.21569 0.25098 1</ambient>
+          <diffuse>0.18039 0.21569 0.25098 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.28</roughness>
+              <metalness>0.78</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="prop_guard_collision_1">
+        <pose>-0.0883883476 0.0883883476 0.0205 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard_collision.obj</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="prop_guard_1">
+        <pose>-0.0883883476 0.0883883476 0.0205 0 0 2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_1_bolt_0">
+        <pose>-0.0813883476 0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_1_bolt_1">
+        <pose>-0.0813883476 0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_1_bolt_2">
+        <pose>-0.0953883476 0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_1_bolt_3">
+        <pose>-0.0953883476 0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="carbon_arm_collision_2">
+        <pose>0.0539168921 0.0539168921 -0.003 0 0 0.7853981634</pose>
+        <geometry>
+          <box>
+            <size>0.102 0.018 0.004</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_stator_2">
+        <pose>0.0883883476 0.0883883476 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_stator_base.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.18039 0.21569 0.25098 1</ambient>
+          <diffuse>0.18039 0.21569 0.25098 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.28</roughness>
+              <metalness>0.78</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="prop_guard_collision_2">
+        <pose>0.0883883476 0.0883883476 0.0205 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard_collision.obj</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="prop_guard_2">
+        <pose>0.0883883476 0.0883883476 0.0205 0 0 0.7853981634</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_2_bolt_0">
+        <pose>0.0953883476 0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_2_bolt_1">
+        <pose>0.0953883476 0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_2_bolt_2">
+        <pose>0.0813883476 0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_2_bolt_3">
+        <pose>0.0813883476 0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="carbon_arm_collision_3">
+        <pose>-0.0539168921 -0.0539168921 -0.003 0 0 -2.35619449</pose>
+        <geometry>
+          <box>
+            <size>0.102 0.018 0.004</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="motor_stator_3">
+        <pose>-0.0883883476 -0.0883883476 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_stator_base.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.18039 0.21569 0.25098 1</ambient>
+          <diffuse>0.18039 0.21569 0.25098 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.28</roughness>
+              <metalness>0.78</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="prop_guard_collision_3">
+        <pose>-0.0883883476 -0.0883883476 0.0205 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard_collision.obj</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="prop_guard_3">
+        <pose>-0.0883883476 -0.0883883476 0.0205 0 0 -2.35619449</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_guard.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/pla_charcoal.png</albedo_map>
+              <normal_map>model://uav_5inch_k230/materials/textures/pla_layers_normal.png</normal_map>
+              <roughness>0.62</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_3_bolt_0">
+        <pose>-0.0813883476 -0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_3_bolt_1">
+        <pose>-0.0813883476 -0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_3_bolt_2">
+        <pose>-0.0953883476 -0.0813883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="motor_3_bolt_3">
+        <pose>-0.0953883476 -0.0953883476 0.0105 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <cylinder>
+            <radius>0.0013</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <!-- PX4 Quad-X actuator order: front right, rear left, front left, rear right.
+         Leaving robotNamespace unset lets Gazebo use the spawned model name. -->
+    <!-- PX4 optical_flow sensor definitions, mounted at the custom housing window. -->
+    <link name="flow_link">
+      <pose relative_to="base_link">-0.022 -0.031 -0.0225 0 0 0</pose>
+      <inertial>
+        <pose>0.006 0 0.0045 0 0 0</pose>
+        <mass>0.020</mass>
+        <inertia>
+          <ixx>4.8666667e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.02e-06</iyy>
+          <iyz>0</iyz>
+          <izz>1.3866667e-06</izz>
+        </inertia>
+      </inertial>
+      <sensor name="flow_camera" type="camera">
+        <frame_id>flow_link</frame_id>
+        <pose>0 0 0 0 1.570796327 0</pose>
+        <camera>
+          <horizontal_fov>0.733038</horizontal_fov>
+          <image>
+            <width>100</width>
+            <height>100</height>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>30</far>
+          </clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <visualize>true</visualize>
+      </sensor>
+      <sensor name="optical_flow" type="custom" gz:type="optical_flow">
+        <frame_id>flow_link</frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <visualize>true</visualize>
+      </sensor>
+    </link>
+    <joint name="optical_flow_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>flow_link</child>
+    </joint>
+    <link name="lidar_sensor_link">
+      <pose relative_to="base_link">-0.011 -0.031 -0.023 0 1.570796327 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.004</mass>
+        <inertia>
+          <ixx>3.3333333e-08</ixx>
+          <iyy>2.0333333e-08</iyy>
+          <izz>2.9666667e-08</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <sensor name="lidar" type="gpu_lidar">
+        <frame_id>lidar_sensor_link</frame_id>
+        <pose>0 0 0 3.14159265 0 0</pose>
+        <update_rate>50</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.04</min>
+            <max>6.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.008</stddev>
+          </noise>
+        </lidar>
+        <always_on>1</always_on>
+        <visualize>true</visualize>
+      </sensor>
+    </link>
+    <joint name="lidar_sensor_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_sensor_link</child>
+    </joint>
+    <!-- PX4 Quad-X motor order: front right, rear left, front left, rear right. -->
+    <link name="rotor_0">
+      <pose relative_to="base_link">0.0883883476 -0.0883883476 0.0205 0 0 0</pose>
+      <!-- Rotating bell, shaft, hardware and 5040 propeller. The stator is included in base_link. -->
+      <inertial>
+        <pose>0 0 -0.0044 0 0 0</pose>
+        <mass>0.017</mass>
+        <inertia>
+          <ixx>3.1e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>3.1e-06</iyy>
+          <iyz>0</iyz>
+          <izz>5.9e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="motor_bell">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_bell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.28627 0.31765 0.34510 1</ambient>
+          <diffuse>0.28627 0.31765 0.34510 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.25</roughness>
+              <metalness>0.88</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_5in_ccw.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller_hub">
+        <pose>0 0 0 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/propeller_hub.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut">
+        <pose>0 0 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_flanged_nut.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut_nylon_insert">
+        <pose>0 0 0.004 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_nylon_insert.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="m5_prop_shaft">
+        <pose>0 0 0.0059 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_prop_shaft.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <damping>0.000001</damping>
+        </dynamics>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+      </axis>
+    </joint>
+    <!-- Guarded 2207 1950 KV motors with 5040 props. At 0.950 kg, T = k * omega^2 gives
+         a 572.8 rad/s hover, or 49.7% of the PX4 4021 armed command span (150 to 1000 rad/s). -->
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.015</timeConstantUp>
+      <timeConstantDown>0.030</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>7.1e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>0</actuator_number>
+      <rotorDragCoefficient>1.05e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/0</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_1">
+      <pose relative_to="base_link">-0.0883883476 0.0883883476 0.0205 0 0 0</pose>
+      <!-- Rotating bell, shaft, hardware and 5040 propeller. The stator is included in base_link. -->
+      <inertial>
+        <pose>0 0 -0.0044 0 0 0</pose>
+        <mass>0.017</mass>
+        <inertia>
+          <ixx>3.1e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>3.1e-06</iyy>
+          <iyz>0</iyz>
+          <izz>5.9e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="motor_bell">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_bell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.28627 0.31765 0.34510 1</ambient>
+          <diffuse>0.28627 0.31765 0.34510 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.25</roughness>
+              <metalness>0.88</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_5in_ccw.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller_hub">
+        <pose>0 0 0 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/propeller_hub.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut">
+        <pose>0 0 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_flanged_nut.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut_nylon_insert">
+        <pose>0 0 0.004 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_nylon_insert.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="m5_prop_shaft">
+        <pose>0 0 0.0059 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_prop_shaft.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <damping>0.000001</damping>
+        </dynamics>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.015</timeConstantUp>
+      <timeConstantDown>0.030</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>7.1e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>1</actuator_number>
+      <rotorDragCoefficient>1.05e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/1</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_2">
+      <pose relative_to="base_link">0.0883883476 0.0883883476 0.0205 0 0 0</pose>
+      <!-- Rotating bell, shaft, hardware and 5040 propeller. The stator is included in base_link. -->
+      <inertial>
+        <pose>0 0 -0.0044 0 0 0</pose>
+        <mass>0.017</mass>
+        <inertia>
+          <ixx>3.1e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>3.1e-06</iyy>
+          <iyz>0</iyz>
+          <izz>5.9e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="motor_bell">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_bell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.28627 0.31765 0.34510 1</ambient>
+          <diffuse>0.28627 0.31765 0.34510 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.25</roughness>
+              <metalness>0.88</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_5in_cw.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller_hub">
+        <pose>0 0 0 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/propeller_hub.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut">
+        <pose>0 0 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_flanged_nut.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut_nylon_insert">
+        <pose>0 0 0.004 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_nylon_insert.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="m5_prop_shaft">
+        <pose>0 0 0.0059 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_prop_shaft.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <damping>0.000001</damping>
+        </dynamics>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.015</timeConstantUp>
+      <timeConstantDown>0.030</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>7.1e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>2</actuator_number>
+      <rotorDragCoefficient>1.05e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/2</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <link name="rotor_3">
+      <pose relative_to="base_link">-0.0883883476 -0.0883883476 0.0205 0 0 0</pose>
+      <!-- Rotating bell, shaft, hardware and 5040 propeller. The stator is included in base_link. -->
+      <inertial>
+        <pose>0 0 -0.0044 0 0 0</pose>
+        <mass>0.017</mass>
+        <inertia>
+          <ixx>3.1e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>3.1e-06</iyy>
+          <iyz>0</iyz>
+          <izz>5.9e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="motor_bell">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/motor_bell.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.28627 0.31765 0.34510 1</ambient>
+          <diffuse>0.28627 0.31765 0.34510 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://uav_5inch_k230/materials/textures/machined_normal.png</normal_map>
+              <roughness>0.25</roughness>
+              <metalness>0.88</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/prop_5in_cw.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="propeller_hub">
+        <pose>0 0 0 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/propeller_hub.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.00000 1.00000 1.00000 1</ambient>
+          <diffuse>1.00000 1.00000 1.00000 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://uav_5inch_k230/materials/textures/prop_smoke_albedo.png</albedo_map>
+              <roughness>0.35</roughness>
+              <metalness>0.05</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut">
+        <pose>0 0 0.004 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_flanged_nut.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="retaining_nut_nylon_insert">
+        <pose>0 0 0.004 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_nylon_insert.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.025 0.029 0.036 1</ambient>
+          <diffuse>0.025 0.029 0.036 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.63</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="m5_prop_shaft">
+        <pose>0 0 0.0059 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://uav_5inch_k230/meshes/m5_prop_shaft.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.67843 0.72549 0.74118 1</ambient>
+          <diffuse>0.67843 0.72549 0.74118 1</diffuse>
+          <specular>0.32 0.32 0.32 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.32</roughness>
+              <metalness>0.77</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics>
+          <damping>0.000001</damping>
+        </dynamics>
+        <limit>
+          <lower>-inf</lower>
+          <upper>inf</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin name="gz::sim::systems::MulticopterMotorModel" filename="gz-sim-multicopter-motor-model-system">
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.015</timeConstantUp>
+      <timeConstantDown>0.030</timeConstantDown>
+      <maxRotVelocity>1000.0</maxRotVelocity>
+      <motorConstant>7.1e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <actuator_number>3</actuator_number>
+      <rotorDragCoefficient>1.05e-04</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/3</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+  </model>
+</sdf>

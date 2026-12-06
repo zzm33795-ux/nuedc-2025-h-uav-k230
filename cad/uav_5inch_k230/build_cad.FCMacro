@@ -1,0 +1,23 @@
+"""FreeCAD GUI entry point for build_cad.py."""
+import os
+from pathlib import Path
+import runpy
+import traceback
+
+import FreeCAD as App
+
+try:
+    result = runpy.run_path(str(Path(__file__).with_name("build_cad.py")))
+    document = result["main"]()
+    if os.getenv("UAV_CAD_CLOSE_AFTER_BUILD"):
+        App.closeDocument(document.Name)
+except Exception:
+    traceback.print_exc()
+    if os.getenv("UAV_CAD_CLOSE_AFTER_BUILD"):
+        os._exit(1)
+finally:
+    if os.getenv("UAV_CAD_CLOSE_AFTER_BUILD"):
+        from PySide import QtCore
+        import FreeCADGui as Gui
+
+        QtCore.QTimer.singleShot(1, Gui.getMainWindow().close)

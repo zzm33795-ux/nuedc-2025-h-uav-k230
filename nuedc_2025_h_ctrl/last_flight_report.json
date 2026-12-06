@@ -1,0 +1,77 @@
+{
+  "mode": "px4_sitl",
+  "simulation_scope": "live_k230_vision",
+  "nfz": [
+    "A3B3",
+    "A4B3",
+    "A5B3"
+  ],
+  "duration_s": 251.04,
+  "within_300s_limit": true,
+  "max_cruise_alt_error_m": 0.044,
+  "within_10cm_alt_band": true,
+  "nfz_violations": 0,
+  "measured_landing_angle_deg": 46.19,
+  "within_45deg_band": true,
+  "ekf_landing_offset_from_origin_m": 0.072,
+  "landing_offset_from_A9B1_m": 0.118,
+  "inside_red_takeoff_zone": true,
+  "visual_yaw_lock_deg": 5.11,
+  "border_xy_updates": 9,
+  "border_drift_corr_grid_ned": [
+    -0.064,
+    0.002
+  ],
+  "visual_a9b1_locks": 0,
+  "visual_landing_bias_ned": [
+    0.0,
+    0.0
+  ],
+  "laser_attempts": 10,
+  "laser_hits_verified_in_camera": 6,
+  "gz_truth_start_enu": [
+    0.0,
+    0.0,
+    0.153
+  ],
+  "gz_truth_end_enu": [
+    -0.117,
+    -0.011,
+    0.153
+  ],
+  "gz_true_landing_offset_from_A9B1_m": 0.118,
+  "ekf_vs_gz_truth_drift_m": 0.188,
+  "animal_totals": {
+    "tiger": 2,
+    "elephant": 1,
+    "peacock": 1,
+    "wolf": 2,
+    "monkey": 4
+  },
+  "records_by_cell": {
+    "A1B3": [
+      "tiger"
+    ],
+    "A5B7": [
+      "elephant"
+    ],
+    "A9B4": [
+      "peacock"
+    ],
+    "A8B2": [
+      "wolf",
+      "wolf"
+    ],
+    "A7B3": [
+      "tiger"
+    ],
+    "A3B5": [
+      "monkey",
+      "monkey"
+    ],
+    "A4B5": [
+      "monkey",
+      "monkey"
+    ]
+  }
+}

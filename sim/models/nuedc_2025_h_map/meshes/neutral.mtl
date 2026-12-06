@@ -1,0 +1,3 @@
+# The SDF visuals supply the rendered materials.
+newmtl neutral
+Kd 1 1 1
